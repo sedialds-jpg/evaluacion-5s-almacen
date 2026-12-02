@@ -1,0 +1,3510 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Evaluación 5S y Cronograma de Orden y Aseo | Almacén</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheet -->
+  <style>
+/* CSS Design System - Sistema 5S Almacén */
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  --secondary: #0f172a;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --warning: #f59e0b;
+  --warning-bg: #fffbe6;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --background: #f8fafc;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-white: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.04);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base resets & typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--background);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Header & Navigation */
+header.app-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: var(--text-white);
+  padding: 1.25rem 2rem;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+.brand-info h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.brand-info p {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+nav.main-nav {
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.35rem;
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(8px);
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition);
+}
+
+.nav-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-btn.active {
+  background: var(--primary);
+  color: var(--text-white);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+}
+
+/* Layout container */
+main.app-content {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.tab-pane {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Stats Banner */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.stat-icon.blue { background: #eff6ff; color: #2563eb; }
+.stat-icon.green { background: #ecfdf5; color: #10b981; }
+.stat-icon.amber { background: #fffbe6; color: #d97706; }
+.stat-icon.purple { background: #f3e8ff; color: #9333ea; }
+
+.stat-details h3 {
+  font-size: 0.825rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.stat-subtext {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Section Header */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Charts Grid */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.chart-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-card.col-6 { grid-column: span 6; }
+.chart-card.col-4 { grid-column: span 4; }
+.chart-card.col-8 { grid-column: span 8; }
+.chart-card.col-12 { grid-column: span 12; }
+
+/* Responsive chart cards are handled in the responsive section below */
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.chart-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.chart-body {
+  position: relative;
+  width: 100%;
+  height: 280px;
+}
+
+/* Warehouse Zones Grid */
+.zones-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.zone-status-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.zone-status-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.zone-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--secondary);
+  margin-bottom: 0.2rem;
+}
+
+.zone-responsible {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.status-badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.status-badge.completed { background: var(--success-bg); color: #047857; border: 1px solid #a7f3d0; }
+.status-badge.pending { background: var(--warning-bg); color: #b45309; border: 1px solid #fde68a; }
+.status-badge.critical { background: var(--danger-bg); color: #b91c1c; border: 1px solid #fca5a5; }
+
+/* Form Styles */
+.form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive form-grid-2 is handled in the responsive section below */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.form-control {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  transition: var(--transition);
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* 5S Evaluation Questions Table/List */
+.questions-container {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pillar-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.question-item {
+  background: #f8fafc;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: var(--transition);
+}
+
+.question-item:hover {
+  border-color: #cbd5e1;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.question-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.question-subtext {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Radio button Yes / No group toggle */
+.sino-toggle {
+  display: flex;
+  background: #e2e8f0;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  width: fit-content;
+  flex-shrink: 0;
+}
+
+.sino-option {
+  position: relative;
+}
+
+.sino-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.sino-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.sino-option input[value="SI"]:checked + .sino-label {
+  background-color: var(--success);
+  color: var(--text-white);
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+}
+
+.sino-option input[value="NO"]:checked + .sino-label {
+  background-color: var(--danger);
+  color: var(--text-white);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+}
+
+/* Observation input */
+.obs-input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--text-white);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.4);
+}
+
+.btn-success {
+  background: var(--success);
+  color: var(--text-white);
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:hover {
+  background: #059669;
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: var(--secondary);
+}
+
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--card-border);
+  color: var(--secondary);
+}
+
+.btn-outline:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.btn-danger-icon {
+  background: transparent;
+  color: var(--danger);
+  padding: 0.4rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-danger-icon:hover {
+  background: var(--danger-bg);
+}
+
+/* Table styles for History */
+.table-container {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.custom-table th {
+  background: #f8fafc;
+  padding: 1rem;
+  font-weight: 700;
+  color: var(--secondary);
+  border-bottom: 1px solid var(--card-border);
+  white-space: nowrap;
+}
+
+.custom-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text-main);
+}
+
+.custom-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* History filter bar */
+.filter-bar {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.filter-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Progress bar inside score */
+.progress-bar-bg {
+  width: 100px;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.progress-green { background: var(--success); }
+.progress-amber { background: var(--warning); }
+.progress-red { background: var(--danger); }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+  padding: 1rem;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  transform: translateY(20px);
+  transition: var(--transition);
+}
+
+.modal-overlay.active .modal-card {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.modal-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+/* Toast notifications */
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.toast {
+  background: var(--secondary);
+  color: var(--text-white);
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: slideInRight 0.3s ease;
+}
+
+.toast.success { background: #065f46; border-left: 4px solid var(--success); }
+.toast.info { background: #1e3a8a; border-left: 4px solid var(--primary); }
+.toast.error { background: #991b1b; border-left: 4px solid var(--danger); }
+
+/* Dashboard Filter Bar */
+.dashboard-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.view-toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.view-toggle-btn {
+  border: none;
+  background: #ffffff;
+  color: var(--text-main);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: var(--transition);
+}
+
+.view-toggle-btn.active-toggle {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.date-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.date-picker-row label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.picker-input {
+  width: auto;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Footer */
+footer.app-footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--card-border);
+  margin-top: 4rem;
+}
+
+/* ========================================
+   FIREBASE UI INDICATORS
+   ======================================== */
+
+.connection-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-left: auto;
+}
+
+.connection-badge.offline {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.connection-badge.online {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.loading-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.loading-content {
+  text-align: center;
+  color: white;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 1s ease-in-out infinite;
+  margin: 0 auto 1rem auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   HAMBURGER MENU & MOBILE NAVIGATION
+   ======================================== */
+
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 8px;
+  transition: var(--transition);
+  z-index: 110;
+  flex-shrink: 0;
+}
+
+.hamburger-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+/* Animated X when menu is open */
+.hamburger-btn.active .hamburger-line:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.hamburger-btn.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hamburger-btn.active .hamburger-line:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Mobile nav overlay */
+.nav-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 99;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.nav-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ========================================
+   RESPONSIVE BREAKPOINTS
+   ======================================== */
+
+/* ---- TABLET (max-width: 1024px) ---- */
+@media (max-width: 1024px) {
+  .chart-card.col-6, .chart-card.col-4, .chart-card.col-8 {
+    grid-column: span 12;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zones-status-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .header-container {
+    gap: 0.75rem;
+  }
+
+  main.app-content {
+    padding: 0 1rem;
+  }
+}
+
+/* ---- MOBILE (max-width: 768px) ---- */
+@media (max-width: 768px) {
+
+  /* Show hamburger button */
+  .hamburger-btn {
+    display: flex;
+  }
+
+  /* Header adjustments */
+  header.app-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .header-container {
+    flex-wrap: nowrap;
+    position: relative;
+  }
+
+  .brand-info h1 {
+    font-size: 1rem;
+  }
+
+  .brand-info p {
+    font-size: 0.7rem;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+
+  /* Mobile nav: slide-down drawer */
+  nav.main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -1rem;
+    right: -1rem;
+    flex-direction: column;
+    background: #1e293b;
+    padding: 0.75rem;
+    gap: 0.35rem;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    animation: slideDown 0.25s ease-out;
+  }
+
+  nav.main-nav.open {
+    display: flex;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-btn {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-btn.active {
+    background: var(--primary);
+  }
+
+  /* Main content */
+  main.app-content {
+    margin: 1rem auto;
+    padding: 0 0.75rem;
+  }
+
+  /* KPI Stats */
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+    gap: 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .stat-details h3 {
+    font-size: 0.7rem;
+  }
+
+  .stat-subtext {
+    font-size: 0.7rem;
+  }
+
+  /* Section headers */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+  }
+
+  /* Charts */
+  .charts-grid {
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .chart-card {
+    padding: 1rem;
+  }
+
+  .chart-body {
+    height: 220px;
+  }
+
+  .chart-title {
+    font-size: 0.9rem;
+  }
+
+  /* Zones matrix */
+  .zones-status-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .zone-status-card {
+    padding: 1rem;
+    min-height: 60px;
+  }
+
+  .zone-name {
+    font-size: 0.9rem;
+  }
+
+  /* Form card */
+  .form-card {
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Question items - stack toggle below text */
+  .question-item {
+    padding: 1rem;
+  }
+
+  .question-header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .sino-toggle {
+    align-self: flex-start;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sino-label {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.95rem;
+    min-height: 44px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .sino-option {
+    flex: 1;
+    display: flex;
+  }
+
+  .obs-input {
+    font-size: 16px; /* Prevent iOS zoom on focus */
+  }
+
+  /* Buttons - touch-friendly */
+  .btn {
+    min-height: 44px;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-danger-icon {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Form controls - prevent iOS zoom */
+  .form-control {
+    font-size: 16px;
+    padding: 0.7rem 0.9rem;
+    min-height: 44px;
+  }
+
+  select.form-control {
+    font-size: 16px;
+  }
+
+  /* History filter bar */
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .filter-group {
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .filter-group > div {
+    width: 100%;
+  }
+
+  .filter-group .form-control {
+    width: 100% !important;
+  }
+
+  .filter-bar > .btn {
+    width: 100%;
+  }
+
+  /* History table → card layout on mobile */
+  .table-container {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .custom-table thead {
+    display: none;
+  }
+
+  .custom-table,
+  .custom-table tbody,
+  .custom-table tr,
+  .custom-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .custom-table tbody tr {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+
+  .custom-table tbody tr:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .custom-table td {
+    padding: 0.35rem 0;
+    border-bottom: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .custom-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    min-width: 90px;
+  }
+
+  .custom-table td:last-child {
+    justify-content: flex-end;
+    padding-top: 0.75rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--card-border);
+    gap: 0.75rem;
+  }
+
+  /* Progress bar in mobile cards */
+  .progress-bar-bg {
+    width: 70px;
+  }
+
+  /* Modal adjustments */
+  .modal-card {
+    max-width: 95vw;
+    padding: 1.25rem;
+    max-height: 85vh;
+    margin: 0.5rem;
+  }
+
+  .modal-title {
+    font-size: 1rem;
+  }
+
+  .modal-close {
+    font-size: 1.8rem;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Configuration page */
+  #tab-configuracion .form-card > div[style*="grid-template-columns: 1fr 1fr"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Footer */
+  footer.app-footer {
+    margin-top: 2rem;
+    padding: 1.5rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  /* Date selector in dashboard */
+  .section-header > div[style*="display: flex"] {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .section-header input[type="date"] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Toast on mobile */
+  .toast-container {
+    bottom: 1rem;
+    right: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .toast {
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Save evaluation buttons row */
+  #form-evaluacion > div:last-child {
+    flex-direction: column;
+  }
+
+  #form-evaluacion > div:last-child .btn {
+    width: 100%;
+  }
+}
+
+/* ---- SMALL MOBILE (max-width: 480px) ---- */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .stat-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.9rem;
+  }
+
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+  }
+
+  .stat-value {
+    font-size: 1.35rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .brand-info h1 {
+    font-size: 0.9rem;
+  }
+
+  .brand-info p {
+    display: none;
+  }
+
+  .chart-body {
+    height: 200px;
+  }
+
+  .zone-status-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  /* QR Modal */
+  #modal-qr .modal-card {
+    padding: 1rem;
+  }
+
+  #qrcode-container {
+    padding: 0.5rem !important;
+  }
+
+  #mobile-url-display {
+    font-size: 0.8rem !important;
+  }
+}
+
+/* ---- LANDSCAPE PHONE ---- */
+@media (max-width: 768px) and (orientation: landscape) {
+  .chart-body {
+    height: 180px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-card {
+    flex-direction: row;
+  }
+}
+
+/* ---- PRINT STYLES ---- */
+@media print {
+  .hamburger-btn,
+  nav.main-nav,
+  .nav-overlay,
+  .toast-container,
+  .modal-overlay,
+  #btn-mobile-link {
+    display: none !important;
+  }
+
+  header.app-header {
+    position: static;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: none;
+  }
+
+  .brand-info h1 {
+    color: #000000;
+  }
+}
+
+  </style>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Firebase SDK (Cloud Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  
+  <!-- Firebase Config -->
+  <script>
+/**
+ * CONFIGURACIÓN DE FIREBASE
+ * 
+ * INSTRUCCIONES:
+ * 1. Ve a https://console.firebase.google.com/
+ * 2. Crea un proyecto nuevo
+ * 3. Añade una aplicación Web (</>)
+ * 4. Copia el objeto firebaseConfig que te dan y pégalo abajo, reemplazando el de ejemplo.
+ */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCvzQ-hSaLzGLX-l1vELtaD1pEGvmZ4yjA",
+  authDomain: "sistema-de-evaluacion-5s.firebaseapp.com",
+  projectId: "sistema-de-evaluacion-5s",
+  storageBucket: "sistema-de-evaluacion-5s.firebasestorage.app",
+  messagingSenderId: "742534100178",
+  appId: "1:742534100178:web:901e24690d8ff6898ee90b",
+  measurementId: "G-SKC3J2RKMG"
+};
+
+// Intentar inicializar Firebase
+let db = null;
+let isFirebaseConnected = false;
+
+try {
+  // Verifica si la configuración parece ser la real y no la de ejemplo
+  if (firebaseConfig.apiKey !== "TU_API_KEY_AQUI") {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    
+    // Habilitar persistencia offline
+    db.enablePersistence().catch((err) => {
+      console.warn("Persistencia offline no disponible:", err.code);
+    });
+    
+    isFirebaseConnected = true;
+    console.log("Firebase inicializado correctamente.");
+  } else {
+    console.warn("⚠️ Firebase no está configurado. Usando localStorage como respaldo.");
+  }
+} catch (error) {
+  console.error("Error al inicializar Firebase:", error);
+}
+
+  </script>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-clipboard-check"></i>
+        </div>
+        <div class="brand-info">
+          <h1>SISTEMA DE EVALUACIÓN 5S</h1>
+          <p>Cronograma de Orden y Aseo - Almacén 2026</p>
+        </div>
+        <div id="connection-badge" class="connection-badge offline" title="Estado de conexión">
+          <i class="fa-solid fa-database"></i>
+          <span>Local</span>
+        </div>
+      </div>
+      
+      <!-- Hamburger button (mobile only) -->
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menú" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-btn active" data-tab="dashboard">
+          <i class="fa-solid fa-chart-line"></i> Dashboard
+        </button>
+        <button class="nav-btn" data-tab="evaluacion">
+          <i class="fa-solid fa-square-plus"></i> Nueva Evaluación
+        </button>
+        <button class="nav-btn" data-tab="historial">
+          <i class="fa-solid fa-clock-rotate-left"></i> Historial y Exportación
+        </button>
+        <button class="nav-btn" data-tab="configuracion">
+          <i class="fa-solid fa-sliders"></i> Configuración
+        </button>
+        <button class="nav-btn" id="btn-mobile-link" style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981;">
+          <i class="fa-solid fa-mobile-screen-button"></i> 📱 Acceso Celular / QR
+        </button>
+      </nav>
+
+      <!-- Mobile nav overlay -->
+      <div class="nav-overlay" id="nav-overlay"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="app-content">
+
+    <!-- TAB 1: DASHBOARD -->
+    <div id="tab-dashboard" class="tab-pane active">
+      
+      <!-- Date Selector for Dashboard -->
+      <div class="dashboard-filter-bar">
+        <div class="section-title" style="margin-bottom: 0.75rem;">
+          <i class="fa-solid fa-calendar-day" style="color: var(--primary);"></i>
+          <span>Resumen de Ejecución</span>
+        </div>
+
+        <!-- View toggle buttons -->
+        <div class="view-toggle-group">
+          <button id="btn-view-daily" type="button" class="view-toggle-btn active-toggle">
+            <i class="fa-solid fa-calendar-day"></i> Diario
+          </button>
+          <button id="btn-view-monthly" type="button" class="view-toggle-btn">
+            <i class="fa-solid fa-calendar-alt"></i> Mensual
+          </button>
+        </div>
+
+        <!-- Daily picker -->
+        <div id="container-daily-picker" class="date-picker-row">
+          <label for="dashboard-date"><i class="fa-regular fa-calendar"></i> Fecha:</label>
+          <input type="date" id="dashboard-date" class="form-control picker-input">
+          <button id="btn-today" class="btn btn-outline btn-sm">Hoy</button>
+        </div>
+
+        <!-- Monthly picker -->
+        <div id="container-monthly-picker" class="date-picker-row" style="display: none;">
+          <label for="dashboard-month"><i class="fa-solid fa-calendar-week"></i> Mes:</label>
+          <input type="month" id="dashboard-month" class="form-control picker-input">
+        </div>
+      </div>
+
+      <!-- Key Performance Indicators (KPI Cards) -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+          <div class="stat-details">
+            <h3>Avance Diarios Evaluados</h3>
+            <div class="stat-value" id="kpi-avance-pct">0%</div>
+            <div class="stat-subtext" id="kpi-avance-sub">0 de 23 Zonas</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <div class="stat-details">
+            <h3>Cumplimiento 5S Global</h3>
+            <div class="stat-value" id="kpi-cumplimiento-pct">0%</div>
+            <div class="stat-subtext" id="kpi-cumplimiento-sub">Basado en evaluaciones del día</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="stat-details">
+            <h3>Zonas Pendientes</h3>
+            <div class="stat-value" id="kpi-pendientes-count">0</div>
+            <div class="stat-subtext">Requieren evaluación hoy</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div class="stat-details">
+            <h3>Responsables Activos</h3>
+            <div class="stat-value" id="kpi-responsables-count">0</div>
+            <div class="stat-subtext">Evaluados en la jornada</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Charts Row 1 -->
+      <div class="charts-grid">
+        <div class="chart-card col-6">
+          <div class="chart-header">
+            <div class="chart-title"><i class="fa-solid fa-chart-pie" style="color: var(--primary);"></i> Avance de Ejecución Diaria por Estado</div>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-avance-donut"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card col-6">
+          <div class="chart-header">
+            <div class="chart-title"><i class="fa-solid fa-users" style="color: var(--primary);"></i> % Cumplimiento 5S por Responsable de Zona</div>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-responsables-bar"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Charts Row 2 -->
+      <div class="charts-grid">
+        <div class="chart-card col-8">
+          <div class="chart-header">
+            <div class="chart-title"><i class="fa-solid fa-chart-column" style="color: var(--success);"></i> % Cumplimiento 5S por Zona del Almacén</div>
+          </div>
+          <div class="chart-body" style="height: 500px; position: relative;">
+            <canvas id="chart-zonas-bar"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card col-4">
+          <div class="chart-header">
+            <div class="chart-title"><i class="fa-solid fa-wave-square" style="color: var(--warning);"></i> Tendencia Últimos 7 Días</div>
+          </div>
+          <div class="chart-body" style="height: 500px; position: relative;">
+            <canvas id="chart-tendencia-line"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warehouse Zones Matrix Grid -->
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fa-solid fa-warehouse" style="color: var(--secondary);"></i>
+          <span>Matriz de Ejecución de Zonas del Almacén</span>
+        </div>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Haz clic en cualquier zona para registrar su evaluación del día</span>
+      </div>
+
+      <div id="zonas-status-matrix" class="zones-status-grid">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+
+    </div>
+
+    <!-- TAB 2: NUEVA EVALUACIÓN -->
+    <div id="tab-evaluacion" class="tab-pane">
+      <div class="form-card">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <div class="section-title">
+            <i class="fa-solid fa-clipboard-question" style="color: var(--primary);"></i>
+            <span>Formulario de Evaluación Diaria 5S</span>
+          </div>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Selecciona el operario, la zona, el responsable y responde SÍ o NO</span>
+        </div>
+
+        <form id="form-evaluacion">
+
+          <!-- Fila 1: Fecha y Operario -->
+          <div class="form-grid-2" style="margin-bottom: 1rem;">
+            <div class="form-group">
+              <label for="eval-fecha"><i class="fa-regular fa-calendar"></i> Fecha de Evaluación</label>
+              <input type="date" id="eval-fecha" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="eval-operario"><i class="fa-solid fa-user-gear"></i> Operario</label>
+              <select id="eval-operario" class="form-control" required>
+                <option value="Todos">Todos los operarios</option>
+                <option value="Operario 1">Operario 1</option>
+                <option value="Operario 2">Operario 2</option>
+                <option value="Operario 3">Operario 3</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Fila 2: Zona del Almacén (ancho completo) -->
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="eval-zona"><i class="fa-solid fa-location-dot"></i> Zona del Almacén</label>
+            <select id="eval-zona" class="form-control" required>
+              <!-- Pre-populated via JS -->
+            </select>
+          </div>
+
+          <!-- Fila 3: Responsable y Evaluador (lado a lado) -->
+          <div class="form-grid-2" style="margin-bottom: 1.5rem;">
+            <div class="form-group">
+              <label for="eval-responsable"><i class="fa-solid fa-user"></i> Responsable de la Zona</label>
+              <select id="eval-responsable" class="form-control" required>
+                <!-- Pre-populated via JS -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="eval-evaluador"><i class="fa-solid fa-user-check"></i> Evaluador / Auditor</label>
+              <select id="eval-evaluador" class="form-control" required>
+                <option value="">Seleccione evaluador...</option>
+                <option value="JUDITH MARCELA NIETO">Judith Marcela Nieto</option>
+                <option value="OSCAR RAMIREZ">Oscar Ramírez</option>
+                <option value="JOHNY FAJARDO">Johny Fajardo</option>
+                <option value="MAYRA ALEJANDRA CARO">Mayra Alejandra Caro</option>
+                <option value="EDWIN JAVIER CABEZAS">Edwin Javier Cabezas</option>
+              </select>
+            </div>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--card-border); margin: 1.5rem 0;">
+
+          <!-- Pregunta + Observaciones lado a lado -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;">
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; color: var(--secondary);">
+                <i class="fa-solid fa-list-ol" style="color: var(--primary);"></i> Actividad de Evaluación (SÍ / NO)
+              </h3>
+              <div id="questions-list-container" class="questions-container">
+                <!-- Questions dynamically generated with SI/NO controls -->
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; color: var(--secondary);">
+                <i class="fa-regular fa-comment-dots" style="color: var(--primary);"></i> Observaciones / Compromisos de Mejora
+              </h3>
+              <textarea id="eval-observaciones-generales" class="form-control" rows="6" placeholder="Ingresa notas adicionales o compromisos para corregir desviaciones..." style="resize: vertical; width: 100%;"></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+            <button type="button" class="btn btn-secondary" id="btn-cancelar-eval">
+              <i class="fa-solid fa-xmark"></i> Cancelar
+            </button>
+            <button type="submit" class="btn btn-success">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar Evaluación y Actualizar Dashboard
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- TAB 3: HISTORIAL Y EXPORTACIÓN EN EXCEL -->
+    <div id="tab-historial" class="tab-pane">
+      
+      <!-- Filter and Action Bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <div>
+            <label for="hist-filter-zona" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.25rem;">Zona:</label>
+            <select id="hist-filter-zona" class="form-control" style="width: auto; padding: 0.5rem 0.8rem; font-size: 0.85rem;">
+              <option value="">Todas las Zonas</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="hist-filter-resp" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.25rem;">Responsable:</label>
+            <select id="hist-filter-resp" class="form-control" style="width: auto; padding: 0.5rem 0.8rem; font-size: 0.85rem;">
+              <option value="">Todos los Responsables</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="hist-filter-fecha-inicio" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.25rem;">Desde:</label>
+            <input type="date" id="hist-filter-fecha-inicio" class="form-control" style="width: auto; padding: 0.45rem 0.8rem; font-size: 0.85rem;">
+          </div>
+
+          <div>
+            <label for="hist-filter-fecha-fin" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.25rem;">Hasta:</label>
+            <input type="date" id="hist-filter-fecha-fin" class="form-control" style="width: auto; padding: 0.45rem 0.8rem; font-size: 0.85rem;">
+          </div>
+
+          <button id="btn-limpiar-filtros" class="btn btn-outline" style="padding: 0.5rem 0.9rem; font-size: 0.85rem;">
+            <i class="fa-solid fa-filter-circle-xmark"></i> Limpiar
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button id="btn-limpiar-muestras" class="btn btn-outline" style="padding: 0.65rem 1rem; font-size: 0.85rem; color: var(--danger); border-color: #fca5a5;" title="Eliminar evaluaciones de prueba generadas por el sistema">
+            <i class="fa-solid fa-broom"></i> Limpiar Datos de Prueba
+          </button>
+          <button id="btn-export-excel" class="btn btn-success" style="padding: 0.65rem 1.4rem; font-size: 0.95rem;">
+            <i class="fa-solid fa-file-excel"></i> Exportar Historial a Excel (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <!-- History Table -->
+      <div class="table-container">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Zona del Almacén</th>
+              <th>Responsable</th>
+              <th>SÍ / NO</th>
+              <th>% Cumplimiento</th>
+              <th>Estado</th>
+              <th>Evaluador</th>
+              <th style="text-align: center;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="historial-tbody">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- TAB 4: CONFIGURACIÓN Y GESTIÓN DE ZONAS -->
+    <div id="tab-configuracion" class="tab-pane">
+      <div class="form-card">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <div class="section-title">
+            <i class="fa-solid fa-gear" style="color: var(--primary);"></i>
+            <span>Gestión de Zonas y Responsables del Cronograma</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+          
+          <!-- Manage Zones -->
+          <div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--secondary);">
+              <i class="fa-solid fa-warehouse"></i> Zonas Registradas (<span id="config-zones-count">0</span>)
+            </h3>
+            
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+              <input type="text" id="new-zone-input" class="form-control" placeholder="Nueva zona (Ej: Pasillo A3)">
+              <button id="btn-add-zone" class="btn btn-primary" style="white-space: nowrap;">
+                <i class="fa-solid fa-plus"></i> Agregar
+              </button>
+            </div>
+
+            <ul id="config-zones-list" style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; max-height: 400px; overflow-y: auto; padding-right: 0.5rem;">
+              <!-- Dynamic zone list -->
+            </ul>
+          </div>
+
+          <!-- Manage Responsibles -->
+          <div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--secondary);">
+              <i class="fa-solid fa-users"></i> Responsables Registrados (<span id="config-resp-count">0</span>)
+            </h3>
+            
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+              <input type="text" id="new-resp-input" class="form-control" placeholder="Nuevo responsable (Ej: Pedro Pérez)">
+              <button id="btn-add-resp" class="btn btn-primary" style="white-space: nowrap;">
+                <i class="fa-solid fa-plus"></i> Agregar
+              </button>
+            </div>
+
+            <ul id="config-resp-list" style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; max-height: 400px; overflow-y: auto; padding-right: 0.5rem;">
+              <!-- Dynamic responsible list -->
+            </ul>
+          </div>
+
+        </div>
+
+        <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--card-border); display: flex; flex-direction: column; gap: 1.25rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--danger);"><i class="fa-solid fa-broom"></i> Limpiar Evaluaciones de Prueba</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Elimina únicamente las evaluaciones simuladas generadas por el sistema (en la nube y localmente).</p>
+            </div>
+            <button id="btn-clean-samples-config" class="btn btn-outline" style="color: var(--danger); border-color: #fca5a5;">
+              <i class="fa-solid fa-broom"></i> Borrar Evaluaciones de Prueba
+            </button>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; border-top: 1px dashed var(--card-border);">
+            <div>
+              <h4 style="font-size: 0.95rem; font-weight: 700; color: #dc2626;"><i class="fa-solid fa-trash-can"></i> Vaciar Todo el Historial</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Borra todas las evaluaciones registradas dejando el contador en 0 para iniciar una nueva jornada.</p>
+            </div>
+            <button id="btn-clear-all-evals" class="btn btn-outline" style="color: #dc2626; border-color: #fca5a5;">
+              <i class="fa-solid fa-trash-can"></i> Vaciar Todas las Evaluaciones
+            </button>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; border-top: 1px dashed var(--card-border);">
+            <div>
+              <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main);"><i class="fa-solid fa-arrow-rotate-left"></i> Restablecer Datos de Fábrica</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Reinicia el catálogo de zonas y responsables al estado original y vacía el historial.</p>
+            </div>
+            <button id="btn-reset-data" class="btn btn-outline" style="color: var(--text-main); border-color: var(--card-border);">
+              <i class="fa-solid fa-arrow-rotate-left"></i> Restablecer Zonas y Responsables
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal View Detail -->
+  <div id="modal-detail" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-detail-title">Detalle de Evaluación</div>
+        <button class="modal-close" id="modal-detail-close">&times;</button>
+      </div>
+      <div id="modal-detail-body">
+        <!-- Rendered dynamically -->
+      </div>
+      <div style="margin-top: 1.5rem; text-align: right;">
+        <button class="btn btn-secondary" id="modal-detail-btn-close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Mobile Access / QR Code -->
+  <div id="modal-qr" class="modal-overlay">
+    <div class="modal-card" style="text-align: center; max-width: 500px;">
+      <div class="modal-header">
+        <div class="modal-title"><i class="fa-solid fa-mobile-screen-button" style="color: var(--primary);"></i> Acceso desde Celulares</div>
+        <button class="modal-close" id="modal-qr-close">&times;</button>
+      </div>
+      <div style="padding: 1rem 0;">
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+          Escanea este código QR con la cámara de tu celular o abre el enlace en tu navegador móvil (conectado a la red Wi-Fi del almacén):
+        </p>
+        
+        <div id="qrcode-container" style="display: flex; justify-content: center; margin: 1.5rem 0; padding: 1rem; background: #ffffff; border-radius: 12px; border: 1px solid var(--card-border); width: fit-content; margin-left: auto; margin-right: auto;"></div>
+
+        <div style="background: #f1f5f9; padding: 0.75rem 1rem; border-radius: 8px; font-family: monospace; font-size: 0.95rem; font-weight: 700; color: var(--primary); word-break: break-all; margin-bottom: 1rem;" id="mobile-url-display">
+          http://172.20.10.2:8080
+        </div>
+
+        <button class="btn btn-outline" id="btn-copy-url" style="margin-bottom: 1.5rem;">
+          <i class="fa-regular fa-copy"></i> Copiar Enlace
+        </button>
+
+        <div style="background: #eff6ff; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary); text-align: left; font-size: 0.85rem; color: var(--secondary);">
+          <strong>🌐 Publicación en la Nube (Link Global):</strong><br>
+          Si deseas que el link funcione fuera del Wi-Fi (desde cualquier lugar con datos móviles), puedes subir esta carpeta gratis a <strong>Netlify Drop</strong> (app.netlify.com/drop) o <strong>GitHub Pages</strong>.
+        </div>
+      </div>
+      <div style="text-align: right; margin-top: 1rem;">
+        <button class="btn btn-secondary" id="modal-qr-btn-close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay active">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p>Cargando datos del almacén...</p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>Sistema de Control y Evaluación 5S &copy; 2026 - Gestión de Orden y Aseo en Almacén</p>
+  </footer>
+
+  <!-- Application Logic JS -->
+  <script>
+/**
+ * SISTEMA DE EVALUACIÓN 5S Y CRONOGRAMA DE ORDEN Y ASEO ALMACÉN 2026
+ * Con preguntas específicas asignadas por cada Zona del Cronograma y Acceso QR Móvil
+ */
+
+// Catalogos de Zonas y Responsables
+const DEFAULT_ZONAS = [
+  "Portería vehicular",
+  "Estación GLP",
+  "Baños OL",
+  "Cafetería",
+  "Taller de Montacargas",
+  "Vertimiento",
+  "Cebra peatonal desde portería vehicular hasta la entrada de la bodega",
+  "Reempaque",
+  "Cuartos electricos",
+  "Cuarto compresor",
+  "Centro de acopio",
+  "Marketplace",
+  "Red contra incendios y cuarto de bombas",
+  "Sorting",
+  "Canopi",
+  "Canchas de Picking",
+  "Picking",
+  "Bodega",
+  "Bodega Nueva",
+  "Zona de estibas",
+  "Zona de almacenamiento de envase",
+  "CARPA",
+  "Parqueadero interno",
+  "Check in",
+  "Cebra peatonal desde la entrada de la bodega hasta el final de la bodega"
+];
+
+const DEFAULT_RESPONSABLES = [
+  "LIGIA ESNEDA BAQUERO",
+  "MERCY VIVIANA MAYORGA",
+  "LEYDI MARIANA CALDERÓN"
+];
+
+const ZONAS_POR_OPERARIO = {
+  "Operario 1": ["Portería vehicular","Estación GLP","Baños OL","Cafetería","Taller de Montacargas","Vertimiento","Cebra peatonal desde portería vehicular hasta la entrada de la bodega","Cuartos electricos","Cuarto compresor","Centro de acopio","Marketplace","Red contra incendios y cuarto de bombas"],
+  "Operario 2": ["Sorting","Canopi","Canchas de Picking","Picking","Check in","Cebra peatonal desde la entrada de la bodega hasta el final de la bodega"],
+  "Operario 3": ["Bodega","Bodega Nueva","Zona de estibas","Zona de almacenamiento de envase","CARPA","Parqueadero interno"]
+};
+
+
+// DICCIONARIO DE PREGUNTAS ESPECÍFICAS ASIGNADAS POR ZONA SEGÚN EL EXCEL
+// Una pregunta por zona con la actividad principal del cronograma
+const PREGUNTAS_ESPECIFICAS_POR_ZONA = {
+  "Portería vehicular": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido dentro y fuera del CD, recolección de los residuos grandes, trapeado de pisos internos, limpieza de puertas y ventanas?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Estación GLP": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó limpieza de rejas, estanterías, lavado de pisos, barrido interno y externo?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Baños OL": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó aseo general de los baños (barrido, trapeado de pisos y limpieza de sanitarios)?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Cafetería": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó aseo general de la cafetería (barrido, trapeado de pisos, limpieza de mesas, mesón, nevera, dispensador y horno)?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Taller de Montacargas": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido, lavado y trapeado de pisos y limpieza de puertas y cárcamo?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Vertimiento": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido, lavado de pisos, rejas y paredes, y se organizaron muebles y sustancias químicas?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Cebra peatonal desde portería vehicular hasta la entrada de la bodega": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó limpieza de elementos de emergencias, extintor, gabinetes y camillas, barrido del área y recolección de residuos, se retiró maleza del borde del andén?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Reempaque": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó: Barrido exterior, lavado de cebra?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Cuartos electricos": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido interno y exterior, lavado de cebra peatonal, limpieza de polvo y telarañas?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Cuarto compresor": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido interno y exterior, lavado de cebra peatonal, limpieza de polvo y telarañas?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Centro de acopio": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido, limpieza de telarañas, lavado de canecas, pisos y paredes?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Marketplace": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido general, trapeado de pisos y limpieza de estructuras (rejas y estanterías)?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Red contra incendios y cuarto de bombas": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido de hojas y zona verde detrás del tanque de la red, lavado de puertas y retiro de maleza?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Sorting": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó recolección de residuos exterior, barrido, limpieza de telarañas y barandas?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Canopi": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido general y recolección de residuos gruesos?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Canchas de Picking": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido, trapeado de pisos y limpieza de estructuras?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Picking": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido, trapeado de pisos y telarañas, lavado de pisos y limpieza de estructuras?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Bodega": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido y trapeado de pisos, zonas perimetrales, recolección de residuos gruesos - Limpieza de laterales metálicos - Estanterías - Telarañas?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Bodega Nueva": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido general, trapeado de pisos, recolección de residuos gruesos - Limpieza de laterales metálicos - Telarañas?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Zona de estibas": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó recolección de residuos gruesos - Recolección de palos de madera?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Zona de almacenamiento de envase": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido general y recolección de residuos gruesos?", "subtexto": "Actividad según cronograma." }
+  ],
+  "CARPA": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó recolección de residuos gruesos - Barrido perimetral, recolección de residuos gruesos y barrido zona de producto para vertir?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Parqueadero interno": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se desocuparon canecas - Recogieron residuos grandes?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Check in": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó recolección de residuos gruesos, limpieza de caseta y plataformas?", "subtexto": "Actividad según cronograma." }
+  ],
+  "Cebra peatonal desde la entrada de la bodega hasta el final de la bodega": [
+    { "id": "q1", "pilar": "Actividad diaria", "pregunta": "¿Se realizó barrido del área y recolección de residuos, limpieza de estructuras, extintor, gabinetes y camillas, retiro de maleza por el borde del andén?", "subtexto": "Actividad según cronograma." }
+  ]
+};
+
+const PREGUNTAS_5S_ESTANDAR = [
+  { id: "q1", pilar: "1S - Clasificación (Seiri)", pregunta: "¿El área se encuentra libre de residuos gruesos, cajas o materiales innecesarios?", subtexto: "Clasificar y eliminar lo sobrante del puesto de trabajo." },
+  { id: "q2", pilar: "2S - Orden (Seiton)", pregunta: "¿Las herramientas, estibas, insumos y muebles están organizados en su sitio asignado?", subtexto: "Un lugar para cada cosa y cada cosa en su lugar." },
+  { id: "q3", pilar: "3S - Limpieza (Seiso)", pregunta: "¿Se realizó barrido, trapeado de pisos, destelarañado y limpieza de estructuras?", subtexto: "Demostrar pulcritud en superficies, paredes y equipos del área." },
+  { id: "q4", pilar: "4S - Estandarización (Seiketsu)", pregunta: "¿Las cebras peatonales, elementos de emergencia y gabinetes están limpios y visibles?", subtexto: "Mantener los estándares visuales e instrucciones de aseo." }
+];
+
+function getLocalDateString(dateObj = new Date()) {
+  const year = dateObj.getFullYear();
+  const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const day = String(dateObj.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function getPendingSyncIds() {
+  try {
+    return JSON.parse(localStorage.getItem('5s_pending_sync') || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function addPendingSyncId(id) {
+  if (!id) return;
+  const ids = new Set(getPendingSyncIds());
+  ids.add(id);
+  localStorage.setItem('5s_pending_sync', JSON.stringify([...ids]));
+}
+
+function removePendingSyncId(id) {
+  if (!id) return;
+  const ids = getPendingSyncIds().filter(item => item !== id);
+  localStorage.setItem('5s_pending_sync', JSON.stringify(ids));
+}
+
+function setConnectionBadge(mode) {
+  const badge = document.getElementById('connection-badge');
+  if (!badge) return;
+  if (mode === 'online') {
+    badge.classList.remove('offline');
+    badge.classList.add('online');
+    badge.innerHTML = '<i class="fa-solid fa-cloud"></i><span>En Línea</span>';
+    badge.title = 'Conectado a Firebase Firestore';
+  } else if (mode === 'permission-denied') {
+    badge.classList.remove('online');
+    badge.classList.add('offline');
+    badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>Sin Permisos BD (Local)</span>';
+    badge.title = 'Firebase rechazó el acceso por reglas de seguridad vencidas o insuficientes';
+  } else {
+    badge.classList.remove('online');
+    badge.classList.add('offline');
+    badge.innerHTML = '<i class="fa-solid fa-database"></i><span>Local</span>';
+    badge.title = 'Modo local sin sincronización en la nube';
+  }
+}
+
+let firebasePermissionWarned = false;
+function handleFirestoreError(context, error) {
+  console.error(`Error en Firestore (${context}):`, error);
+  if (error && (error.code === 'permission-denied' || (error.message && error.message.includes('permissions')))) {
+    isFirebaseConnected = false;
+    setConnectionBadge('permission-denied');
+    // Marcar evaluaciones locales actuales como pendientes para no perderlas al restaurar permisos
+    appState.evaluaciones.forEach(ev => addPendingSyncId(ev.id));
+    if (!firebasePermissionWarned) {
+      firebasePermissionWarned = true;
+      showToast('Firebase Firestore bloqueó la conexión (PERMISSION_DENIED). Verifica las Reglas en Firebase Console; tus datos locales se conservarán.', 'error');
+    }
+  }
+}
+
+// Estado Global (Inicializado en 0)
+let appState = {
+  zonas: [],
+  responsables: [],
+  evaluaciones: [],
+  selectedDate: getLocalDateString(),
+  selectedMonth: getLocalDateString().slice(0, 7),
+  viewMode: 'daily'
+};
+
+let chartInstances = {};
+
+// Inicialización de la App
+document.addEventListener('DOMContentLoaded', async () => {
+  await initStorage();
+  initNavigation();
+  initDashboardControls();
+  initEvaluationForm();
+  initHistoryModule();
+  initConfigurationModule();
+  initMobileQRModule();
+  initHamburgerMenu();
+  
+  renderDashboard();
+  
+  // Ocultar loading screen
+  const loadingOverlay = document.getElementById('loading-overlay');
+  if (loadingOverlay) loadingOverlay.classList.remove('active');
+});
+
+async function initStorage() {
+  const savedZonas = localStorage.getItem('5s_zonas');
+  const savedResp = localStorage.getItem('5s_responsables');
+  const savedEvals = localStorage.getItem('5s_evaluaciones');
+
+  appState.zonas = savedZonas ? JSON.parse(savedZonas) : [...DEFAULT_ZONAS];
+  appState.evaluaciones = savedEvals ? JSON.parse(savedEvals) : [];
+
+  // Migrate responsibles if empty or containing old "Operario 1"
+  let respList = savedResp ? JSON.parse(savedResp) : [];
+  if (respList.length === 0 || respList.includes("Operario 1")) {
+    appState.responsables = [...DEFAULT_RESPONSABLES];
+    localStorage.setItem('5s_responsables', JSON.stringify(appState.responsables));
+  } else {
+    appState.responsables = respList;
+  }
+
+  // Ensure new zones are added to appState.zonas if they are missing
+  DEFAULT_ZONAS.forEach(dz => {
+    if (!appState.zonas.includes(dz)) {
+      appState.zonas.push(dz);
+    }
+  });
+
+  // Cargar evaluaciones (limpiando pruebas si existieran)
+  let evals = savedEvals ? JSON.parse(savedEvals) : [];
+  evals = evals.filter(ev => !isSampleEvaluation(ev));
+  appState.evaluaciones = evals;
+  localStorage.setItem('5s_evaluaciones', JSON.stringify(appState.evaluaciones));
+
+  // Integración con Firebase (Realtime)
+  if (typeof isFirebaseConnected !== 'undefined' && isFirebaseConnected && db) {
+    try {
+      // Sincronización en tiempo real para Evaluaciones
+      db.collection('evaluaciones').onSnapshot((snapshot) => {
+        // Ignorar snapshots vacíos exclusivamente de caché mientras no sepamos si el servidor respondió,
+        // pero si viene del servidor ya confirmamos conexión real
+        if (!snapshot.metadata.fromCache) {
+          isFirebaseConnected = true;
+          setConnectionBadge('online');
+        }
+
+        const cloudEvals = [];
+        const testDocsToDelete = [];
+
+        snapshot.forEach((doc) => {
+          const data = doc.data();
+          if (isSampleEvaluation(data)) {
+            testDocsToDelete.push(doc.id);
+          } else {
+            cloudEvals.push(data);
+          }
+        });
+
+        // Limpiar en Firestore automáticamente cualquier evaluación de prueba que haya quedado en la nube
+        if (testDocsToDelete.length > 0) {
+          testDocsToDelete.forEach(id => {
+            db.collection('evaluaciones').doc(id).delete().catch(console.error);
+          });
+          console.log(`Se eliminaron automáticamente ${testDocsToDelete.length} evaluaciones de prueba de Firestore.`);
+        }
+
+        // Conservar evaluaciones locales pendientes de sincronización (creadas sin conexión o con error de permisos)
+        const pendingIds = new Set(getPendingSyncIds());
+        const cloudIds = new Set(cloudEvals.map(e => e.id));
+        const localPendingEvals = appState.evaluaciones.filter(e => !cloudIds.has(e.id) && (pendingIds.has(e.id) || snapshot.metadata.fromCache));
+
+        if (!snapshot.metadata.fromCache && localPendingEvals.length > 0) {
+          localPendingEvals.forEach(ev => {
+            db.collection('evaluaciones').doc(ev.id).set(ev)
+              .then(() => removePendingSyncId(ev.id))
+              .catch(err => handleFirestoreError('sync-pending', err));
+          });
+        }
+
+        const merged = [...cloudEvals, ...localPendingEvals];
+        appState.evaluaciones = merged.sort((a, b) => new Date(b.createdAt || b.updatedAt || b.fecha) - new Date(a.createdAt || a.updatedAt || a.fecha));
+        localStorage.setItem('5s_evaluaciones', JSON.stringify(appState.evaluaciones));
+        
+        // Solo recargar si estamos viendo algo que cambie con esto
+        if (document.getElementById('tab-dashboard').classList.contains('active')) renderDashboard();
+        if (document.getElementById('tab-historial').classList.contains('active')) renderHistoryTable();
+      }, (error) => {
+        handleFirestoreError('evaluaciones', error);
+      });
+
+      // Sincronización en tiempo real para Zonas
+      db.collection('config').doc('zonas').onSnapshot((doc) => {
+        if (doc.exists) {
+          appState.zonas = doc.data().items || [];
+          localStorage.setItem('5s_zonas', JSON.stringify(appState.zonas));
+          if (document.getElementById('tab-dashboard').classList.contains('active')) renderDashboard();
+        } else {
+          // Si no existe en la nube, subimos el estado local
+          db.collection('config').doc('zonas').set({ items: appState.zonas }).catch(err => handleFirestoreError('set-zonas', err));
+        }
+      }, (error) => {
+        handleFirestoreError('config/zonas', error);
+      });
+
+      // Sincronización en tiempo real para Responsables
+      db.collection('config').doc('responsables').onSnapshot((doc) => {
+        if (doc.exists) {
+          let items = doc.data().items || [];
+          if (items.length === 0 || items.includes("Operario 1")) {
+            items = [...DEFAULT_RESPONSABLES];
+            db.collection('config').doc('responsables').set({ items: items }).catch(err => handleFirestoreError('set-responsables', err));
+          }
+          appState.responsables = items;
+          localStorage.setItem('5s_responsables', JSON.stringify(appState.responsables));
+          if (document.getElementById('tab-dashboard').classList.contains('active')) renderDashboard();
+        } else {
+          db.collection('config').doc('responsables').set({ items: appState.responsables }).catch(err => handleFirestoreError('set-responsables', err));
+        }
+      }, (error) => {
+        handleFirestoreError('config/responsables', error);
+      });
+
+    } catch (error) {
+      handleFirestoreError('init', error);
+    }
+  }
+}
+
+function saveToStorage() {
+  localStorage.setItem('5s_zonas', JSON.stringify(appState.zonas));
+  localStorage.setItem('5s_responsables', JSON.stringify(appState.responsables));
+  localStorage.setItem('5s_evaluaciones', JSON.stringify(appState.evaluaciones));
+
+  // Sync a Firebase si está conectado
+  if (typeof isFirebaseConnected !== 'undefined' && isFirebaseConnected && db) {
+    db.collection('config').doc('zonas').set({ items: appState.zonas }).catch(console.error);
+    db.collection('config').doc('responsables').set({ items: appState.responsables }).catch(console.error);
+    
+    // Las evaluaciones se guardan de a una en saveEval(), 
+    // pero si generamos datos de prueba o borramos todas, podemos sincronizar aquí (solo si es necesario).
+  }
+}
+
+function getQuestionsForZone(zonaName) {
+  return PREGUNTAS_ESPECIFICAS_POR_ZONA[zonaName] || PREGUNTAS_5S_ESTANDAR;
+}
+
+// Detector de evaluaciones de prueba para limpieza
+function isSampleEvaluation(ev) {
+  if (!ev) return false;
+  // 1. Evaluador por defecto en las evaluaciones simuladas
+  if (ev.evaluador === "Daniela (Supervisor 5S)") return true;
+  // 2. Observaciones automáticas generadas por el script de prueba
+  if (ev.observacionesGenerales === "Revisar en el turno de la tarde para verificar cumplimiento." ||
+      ev.observacionesGenerales === "Excelente estado de orden y aseo.") return true;
+  // 3. Patrón de ID generado por la función de prueba: eval_YYYY-MM-DD_{indice}_{random}
+  if (ev.id && typeof ev.id === 'string') {
+    const parts = ev.id.split('_');
+    if (parts.length >= 4) return true;
+  }
+  return false;
+}
+
+function generateSampleEvaluations() {
+  // Desactivado: no generar evaluaciones simuladas
+  return [];
+}
+
+function initNavigation() {
+  const navBtns = document.querySelectorAll('.nav-btn[data-tab]');
+  const tabPanes = document.querySelectorAll('.tab-pane');
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.getAttribute('data-tab');
+      
+      navBtns.forEach(b => b.classList.remove('active'));
+      tabPanes.forEach(p => p.classList.remove('active'));
+
+      btn.classList.add('active');
+      const activePane = document.getElementById(`tab-${targetTab}`);
+      if (activePane) activePane.classList.add('active');
+
+      if (targetTab === 'dashboard') {
+        renderDashboard();
+      } else if (targetTab === 'historial') {
+        renderHistoryTable();
+      } else if (targetTab === 'configuracion') {
+        renderConfigLists();
+      }
+    });
+  });
+}
+
+function initDashboardControls() {
+  const dateInput = document.getElementById('dashboard-date');
+  const monthInput = document.getElementById('dashboard-month');
+  const todayBtn = document.getElementById('btn-today');
+  const btnDaily = document.getElementById('btn-view-daily');
+  const btnMonthly = document.getElementById('btn-view-monthly');
+  const containerDaily = document.getElementById('container-daily-picker');
+  const containerMonthly = document.getElementById('container-monthly-picker');
+
+  dateInput.value = appState.selectedDate;
+  monthInput.value = appState.selectedMonth;
+
+  dateInput.addEventListener('change', (e) => {
+    appState.selectedDate = e.target.value;
+    renderDashboard();
+  });
+
+  monthInput.addEventListener('change', (e) => {
+    appState.selectedMonth = e.target.value;
+    renderDashboard();
+  });
+
+  todayBtn.addEventListener('click', () => {
+    const todayStr = getLocalDateString();
+    appState.selectedDate = todayStr;
+    dateInput.value = todayStr;
+    renderDashboard();
+  });
+
+  btnDaily.addEventListener('click', () => {
+    appState.viewMode = 'daily';
+    btnDaily.style.background = 'var(--primary)';
+    btnDaily.style.color = '#ffffff';
+    btnMonthly.style.background = '#ffffff';
+    btnMonthly.style.color = 'var(--text-main)';
+    containerDaily.style.display = 'flex';
+    containerMonthly.style.display = 'none';
+    renderDashboard();
+  });
+
+  btnMonthly.addEventListener('click', () => {
+    appState.viewMode = 'monthly';
+    btnMonthly.style.background = 'var(--primary)';
+    btnMonthly.style.color = '#ffffff';
+    btnDaily.style.background = '#ffffff';
+    btnDaily.style.color = 'var(--text-main)';
+    containerDaily.style.display = 'none';
+    containerMonthly.style.display = 'flex';
+    renderDashboard();
+  });
+}
+
+function renderDashboard() {
+  const isMonthly = appState.viewMode === 'monthly';
+  let targetEvals = [];
+  const totalZonas = appState.zonas.length;
+  let subtitleText = '';
+
+  if (isMonthly) {
+    const [year, month] = appState.selectedMonth.split('-');
+    targetEvals = appState.evaluaciones.filter(e => e.fecha.startsWith(`${year}-${month}`));
+    const uniqueDays = new Set(targetEvals.map(e => e.fecha)).size || 1;
+    subtitleText = `Basado en evaluaciones del mes (${uniqueDays} días registrados)`;
+  } else {
+    targetEvals = appState.evaluaciones.filter(e => e.fecha === appState.selectedDate);
+    subtitleText = `Basado en evaluaciones del día`;
+  }
+
+  const evaluadasCount = targetEvals.length;
+  let avancePct = 0;
+  let expectedCount = totalZonas;
+
+  if (isMonthly) {
+    const uniqueDays = new Set(targetEvals.map(e => e.fecha)).size || 1;
+    expectedCount = totalZonas * uniqueDays;
+    avancePct = expectedCount > 0 ? Math.round((evaluadasCount / expectedCount) * 100) : 0;
+  } else {
+    avancePct = totalZonas > 0 ? Math.round((evaluadasCount / totalZonas) * 100) : 0;
+  }
+
+  let sumScore = 0;
+  targetEvals.forEach(e => sumScore += e.scorePct);
+  const cumplimientoPct = evaluadasCount > 0 ? Math.round(sumScore / evaluadasCount) : 0;
+
+  // Monthly pending is zones not evaluated at all this month
+  let pendientesCount = 0;
+  if (isMonthly) {
+    const evaluatedZones = new Set(targetEvals.map(e => e.zona));
+    pendientesCount = totalZonas - evaluatedZones.size;
+  } else {
+    pendientesCount = totalZonas - evaluadasCount;
+  }
+
+  const respUnicos = new Set(targetEvals.map(e => e.responsable)).size;
+
+  document.getElementById('kpi-avance-pct').textContent = `${avancePct}%`;
+  document.getElementById('kpi-avance-sub').textContent = isMonthly 
+    ? `${evaluadasCount} de ${expectedCount} evals.` 
+    : `${evaluadasCount} de ${totalZonas} Zonas`;
+  
+  document.getElementById('kpi-cumplimiento-pct').textContent = `${cumplimientoPct}%`;
+  document.getElementById('kpi-cumplimiento-sub').textContent = subtitleText;
+  
+  // Update third card labels for monthly view
+  const cardTitleNode = document.querySelector('.stat-card:nth-child(3) h3');
+  const cardSubtextNode = document.querySelector('.stat-card:nth-child(3) .stat-subtext');
+  if (cardTitleNode && cardSubtextNode) {
+    if (isMonthly) {
+      cardTitleNode.textContent = "Zonas Sin Evaluar este Mes";
+      cardSubtextNode.textContent = "No han recibido evaluaciones";
+    } else {
+      cardTitleNode.textContent = "Zonas Pendientes";
+      cardSubtextNode.textContent = "Requieren evaluación hoy";
+    }
+  }
+
+  document.getElementById('kpi-pendientes-count').textContent = pendientesCount;
+  document.getElementById('kpi-responsables-count').textContent = respUnicos;
+
+  renderCharts(targetEvals, isMonthly ? appState.selectedMonth : appState.selectedDate, evaluadasCount, expectedCount - evaluadasCount);
+  renderZonesMatrix(targetEvals);
+}
+
+function renderCharts(dayEvals, selectedDate, evaluadasCount, pendientesCount) {
+  
+  const ctxDonut = document.getElementById('chart-avance-donut').getContext('2d');
+  if (chartInstances.donut) chartInstances.donut.destroy();
+
+  chartInstances.donut = new Chart(ctxDonut, {
+    type: 'doughnut',
+    data: {
+      labels: ['Evaluaciones Completadas', 'Zonas Pendientes'],
+      datasets: [{
+        data: [evaluadasCount, pendientesCount],
+        backgroundColor: ['#10b981', '#cbd5e1'],
+        borderWidth: 2,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      cutout: '70%'
+    }
+  });
+
+  const respScores = [];
+  const respLabels = [];
+  const respColors = [];
+
+  appState.responsables.forEach(r => {
+    const rEvals = dayEvals.filter(e => e.responsable === r);
+    const shortName = r.split(' ')[0] + (r.split(' ')[1] ? ' ' + r.split(' ')[1] : '');
+    respLabels.push(shortName);
+    if (rEvals.length > 0) {
+      const avg = Math.round(rEvals.reduce((acc, curr) => acc + curr.scorePct, 0) / rEvals.length);
+      respScores.push(avg);
+      respColors.push(avg >= 80 ? '#10b981' : avg >= 60 ? '#f59e0b' : '#ef4444');
+    } else {
+      respScores.push(0);
+      respColors.push('#e2e8f0');
+    }
+  });
+
+  const ctxResp = document.getElementById('chart-responsables-bar').getContext('2d');
+  if (chartInstances.responsables) chartInstances.responsables.destroy();
+
+  chartInstances.responsables = new Chart(ctxResp, {
+    type: 'bar',
+    data: {
+      labels: respLabels,
+      datasets: [{
+        label: '% Cumplimiento',
+        data: respScores,
+        backgroundColor: respColors,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { y: { min: 0, max: 100 } },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  const zoneNames = [];
+  const zoneScores = [];
+  const zoneColors = [];
+
+  // Helper inside renderCharts to lookup responsible for zone
+  const getResponsibleForZone = (zonaName, dayEvalsList) => {
+    const ev = dayEvalsList.find(e => e.zona === zonaName);
+    if (ev && ev.responsable) return ev.responsable;
+    const histEv = appState.evaluaciones.find(e => e.zona === zonaName);
+    if (histEv && histEv.responsable) return histEv.responsable;
+    if (ZONAS_POR_OPERARIO["Operario 1"] && ZONAS_POR_OPERARIO["Operario 1"].includes(zonaName)) return "LIGIA ESNEDA BAQUERO";
+    if (ZONAS_POR_OPERARIO["Operario 2"] && ZONAS_POR_OPERARIO["Operario 2"].includes(zonaName)) return "MERCY VIVIANA MAYORGA";
+    if (ZONAS_POR_OPERARIO["Operario 3"] && ZONAS_POR_OPERARIO["Operario 3"].includes(zonaName)) return "LEYDI MARIANA CALDERÓN";
+    return "Sin asignar";
+  };
+
+  appState.zonas.forEach(z => {
+    const ev = dayEvals.find(e => e.zona === z);
+    zoneNames.push(z);
+    if (ev) {
+      zoneScores.push(ev.scorePct);
+      zoneColors.push(ev.scorePct >= 80 ? '#10b981' : ev.scorePct >= 60 ? '#f59e0b' : '#ef4444');
+    } else {
+      zoneScores.push(0);
+      zoneColors.push('#e2e8f0');
+    }
+  });
+
+  const ctxBar = document.getElementById('chart-zonas-bar').getContext('2d');
+  if (chartInstances.bar) chartInstances.bar.destroy();
+
+  chartInstances.bar = new Chart(ctxBar, {
+    type: 'bar',
+    data: {
+      labels: zoneNames,
+      datasets: [{
+        label: '% Cumplimiento 5S',
+        data: zoneScores,
+        backgroundColor: zoneColors,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: 'y',
+      scales: { x: { min: 0, max: 100 } },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+
+
+  const last7Days = [];
+  const last7Scores = [];
+  const dateParts = selectedDate.split('-').map(Number);
+  const currDate = dateParts.length === 3
+    ? new Date(dateParts[0], dateParts[1] - 1, dateParts[2])
+    : new Date();
+
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(currDate);
+    d.setDate(currDate.getDate() - i);
+    const dateStr = getLocalDateString(d);
+    last7Days.push(dateStr.slice(5));
+
+    const evs = appState.evaluaciones.filter(e => e.fecha === dateStr);
+    if (evs.length > 0) {
+      const avg = Math.round(evs.reduce((acc, curr) => acc + curr.scorePct, 0) / evs.length);
+      last7Scores.push(avg);
+    } else {
+      last7Scores.push(null);
+    }
+  }
+
+  const ctxLine = document.getElementById('chart-tendencia-line').getContext('2d');
+  if (chartInstances.line) chartInstances.line.destroy();
+
+  chartInstances.line = new Chart(ctxLine, {
+    type: 'line',
+    data: {
+      labels: last7Days,
+      datasets: [{
+        label: '% Cumplimiento',
+        data: last7Scores,
+        borderColor: '#06b6d4',
+        backgroundColor: 'rgba(6, 182, 212, 0.1)',
+        fill: true,
+        tension: 0.3,
+        spanGaps: true
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { y: { min: 0, max: 100 } },
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+function renderZonesMatrix(dayEvals) {
+  const container = document.getElementById('zonas-status-matrix');
+  container.innerHTML = '';
+
+  appState.zonas.forEach(zona => {
+    const ev = dayEvals.find(e => e.zona === zona);
+    const card = document.createElement('div');
+    card.className = 'zone-status-card';
+
+    let badgeHTML = '';
+    let respText = 'Pendiente por evaluar';
+
+    if (ev) {
+      respText = `Resp: ${ev.responsable}`;
+      if (ev.scorePct >= 80) {
+        badgeHTML = `<span class="status-badge completed"><i class="fa-solid fa-circle-check"></i> ${ev.scorePct}% Compl.</span>`;
+      } else {
+        badgeHTML = `<span class="status-badge critical"><i class="fa-solid fa-triangle-exclamation"></i> ${ev.scorePct}% Compl.</span>`;
+      }
+    } else {
+      badgeHTML = `<span class="status-badge pending"><i class="fa-solid fa-clock"></i> Pendiente</span>`;
+    }
+
+    card.innerHTML = `
+      <div>
+        <div class="zone-name">${zona}</div>
+        <div class="zone-responsible"><i class="fa-regular fa-user"></i> ${respText}</div>
+      </div>
+      <div>${badgeHTML}</div>
+    `;
+
+    card.addEventListener('click', () => {
+      openEvaluationForZone(zona, ev);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function initEvaluationForm() {
+  const fechaInput = document.getElementById('eval-fecha');
+  const operarioSelect = document.getElementById('eval-operario');
+  const zonaSelect = document.getElementById('eval-zona');
+  const respSelect = document.getElementById('eval-responsable');
+  const form = document.getElementById('form-evaluacion');
+  const cancelBtn = document.getElementById('btn-cancelar-eval');
+
+  fechaInput.value = getLocalDateString();
+
+  populateSelectOptions();
+
+  zonaSelect.addEventListener('change', (e) => {
+    const selectedZone = e.target.value;
+    renderQuestionsForm(selectedZone);
+    
+    const existingEval = appState.evaluaciones.find(ev => ev.fecha === fechaInput.value && ev.zona === selectedZone);
+    if (existingEval) {
+      respSelect.value = existingEval.responsable;
+      loadFormValues(existingEval);
+    }
+  });
+
+  operarioSelect.addEventListener('change', (e) => {
+    const selectedOperario = e.target.value;
+    const allowedZones = selectedOperario === 'Todos' ? appState.zonas : (ZONAS_POR_OPERARIO[selectedOperario] || appState.zonas);
+    const currentSelectedZone = zonaSelect.value;
+    
+    zonaSelect.innerHTML = allowedZones.map(z => `<option value="${z}">${z}</option>`).join('');
+    
+    if (allowedZones.includes(currentSelectedZone)) {
+      zonaSelect.value = currentSelectedZone;
+    } else if (allowedZones.length > 0) {
+      zonaSelect.value = allowedZones[0];
+      renderQuestionsForm(allowedZones[0]);
+    }
+  });
+
+  if (appState.zonas.length > 0) {
+    renderQuestionsForm(appState.zonas[0]);
+  }
+
+  cancelBtn.addEventListener('click', () => {
+    form.reset();
+    document.querySelector('.nav-btn[data-tab="dashboard"]').click();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    saveEvaluationFromForm();
+  });
+}
+
+function populateSelectOptions() {
+  const zonaSelect = document.getElementById('eval-zona');
+  const respSelect = document.getElementById('eval-responsable');
+
+  const histZonaSelect = document.getElementById('hist-filter-zona');
+  const histRespSelect = document.getElementById('hist-filter-resp');
+
+  zonaSelect.innerHTML = appState.zonas.map(z => `<option value="${z}">${z}</option>`).join('');
+  histZonaSelect.innerHTML = `<option value="">Todas las Zonas</option>` + appState.zonas.map(z => `<option value="${z}">${z}</option>`).join('');
+
+  respSelect.innerHTML = appState.responsables.map(r => `<option value="${r}">${r}</option>`).join('');
+  histRespSelect.innerHTML = `<option value="">Todos los Responsables</option>` + appState.responsables.map(r => `<option value="${r}">${r}</option>`).join('');
+}
+
+function renderQuestionsForm(zonaName) {
+  const container = document.getElementById('questions-list-container');
+  container.innerHTML = '';
+
+  const questionsList = getQuestionsForZone(zonaName);
+
+  questionsList.forEach((q, index) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question-item';
+    qDiv.innerHTML = `
+      <div class="question-header">
+        <div>
+          <div class="question-text">${index + 1}. ${q.pregunta}</div>
+          <div class="question-subtext"><strong>${q.pilar}</strong> - ${q.subtexto}</div>
+        </div>
+        <div class="sino-toggle">
+          <div class="sino-option">
+            <input type="radio" id="${q.id}_si" name="${q.id}" value="SI" checked>
+            <label for="${q.id}_si" class="sino-label"><i class="fa-solid fa-check"></i> SÍ</label>
+          </div>
+          <div class="sino-option">
+            <input type="radio" id="${q.id}_no" name="${q.id}" value="NO">
+            <label for="${q.id}_no" class="sino-label"><i class="fa-solid fa-xmark"></i> NO</label>
+          </div>
+        </div>
+      </div>
+      <div>
+        <input type="text" id="${q.id}_obs" class="form-control obs-input" placeholder="Observaciones / Detalle si respondió NO (Opcional)">
+      </div>
+    `;
+    container.appendChild(qDiv);
+  });
+}
+
+function openEvaluationForZone(zona, existingEval = null) {
+  const fechaInput = document.getElementById('eval-fecha');
+  const zonaSelect = document.getElementById('eval-zona');
+  const operarioSelect = document.getElementById('eval-operario');
+
+  document.querySelector('.nav-btn[data-tab="evaluacion"]').click();
+
+  fechaInput.value = appState.selectedDate;
+
+  // Ensure the zone is visible in the list by setting operario to Todos
+  if (operarioSelect) {
+    operarioSelect.value = 'Todos';
+    operarioSelect.dispatchEvent(new Event('change'));
+  }
+
+  zonaSelect.value = zona;
+  renderQuestionsForm(zona);
+
+  if (existingEval) {
+    loadFormValues(existingEval);
+  } else {
+    document.getElementById('eval-observaciones-generales').value = '';
+    const questionsList = getQuestionsForZone(zona);
+    questionsList.forEach(q => {
+      const radioSi = document.getElementById(`${q.id}_si`);
+      if (radioSi) radioSi.checked = true;
+      const obs = document.getElementById(`${q.id}_obs`);
+      if (obs) obs.value = '';
+    });
+  }
+}
+
+function loadFormValues(evalObj) {
+  document.getElementById('eval-responsable').value = evalObj.responsable;
+  document.getElementById('eval-evaluador').value = evalObj.evaluador || '';
+  document.getElementById('eval-observaciones-generales').value = evalObj.observacionesGenerales || '';
+
+  const questionsList = getQuestionsForZone(evalObj.zona);
+
+  questionsList.forEach(q => {
+    const qData = evalObj.respuestas[q.id];
+    if (qData) {
+      const radio = document.querySelector(`input[name="${q.id}"][value="${qData.respuesta}"]`);
+      if (radio) radio.checked = true;
+      const obs = document.getElementById(`${q.id}_obs`);
+      if (obs) obs.value = qData.observacion || '';
+    }
+  });
+}
+
+function saveEvaluationFromForm() {
+  const fecha = document.getElementById('eval-fecha').value;
+  const zona = document.getElementById('eval-zona').value;
+  const responsable = document.getElementById('eval-responsable').value;
+  const evaluador = document.getElementById('eval-evaluador').value;
+  const obsGenerales = document.getElementById('eval-observaciones-generales').value;
+
+  const questionsList = getQuestionsForZone(zona);
+  const respuestas = {};
+  let siCount = 0;
+
+  questionsList.forEach(q => {
+    const selectedRadio = document.querySelector(`input[name="${q.id}"]:checked`);
+    const val = selectedRadio ? selectedRadio.value : "SI";
+    const obsVal = document.getElementById(`${q.id}_obs`) ? document.getElementById(`${q.id}_obs`).value : "";
+
+    respuestas[q.id] = {
+      preguntaTexto: q.pregunta,
+      respuesta: val,
+      observacion: obsVal
+    };
+
+    if (val === "SI") siCount++;
+  });
+
+  const scorePct = Math.round((siCount / questionsList.length) * 100);
+  const existingIdx = appState.evaluaciones.findIndex(e => e.fecha === fecha && e.zona === zona);
+
+  const evalPayload = {
+    id: existingIdx >= 0 ? appState.evaluaciones[existingIdx].id : `eval_${fecha}_${Date.now()}`,
+    fecha,
+    zona,
+    responsable,
+    evaluador,
+    respuestas,
+    scorePct,
+    observacionesGenerales: obsGenerales,
+    updatedAt: new Date().toISOString()
+  };
+
+  if (existingIdx >= 0) {
+    appState.evaluaciones[existingIdx] = evalPayload;
+    showToast(`Evaluación de ${zona} actualizada (${scorePct}% Cumplimiento)`, 'success');
+  } else {
+    evalPayload.createdAt = new Date().toISOString();
+    appState.evaluaciones.unshift(evalPayload);
+    showToast(`Evaluación de ${zona} guardada con éxito (${scorePct}% Cumplimiento)`, 'success');
+  }
+
+  // Guardar en Firestore si está conectado, si no marcar pendiente para sincronizar luego
+  if (typeof isFirebaseConnected !== 'undefined' && isFirebaseConnected && db) {
+    addPendingSyncId(evalPayload.id);
+    db.collection('evaluaciones').doc(evalPayload.id).set(evalPayload)
+      .then(() => removePendingSyncId(evalPayload.id))
+      .catch(err => {
+        console.error("Error guardando evaluación en nube:", err);
+        handleFirestoreError('save-eval', err);
+        showToast("Error guardando en la nube, se guardó localmente.", "error");
+      });
+  } else {
+    addPendingSyncId(evalPayload.id);
+  }
+
+  saveToStorage();
+
+  appState.selectedDate = fecha;
+  document.getElementById('dashboard-date').value = fecha;
+  document.querySelector('.nav-btn[data-tab="dashboard"]').click();
+}
+
+function initHistoryModule() {
+  const filterZona = document.getElementById('hist-filter-zona');
+  const filterResp = document.getElementById('hist-filter-resp');
+  const filterInicio = document.getElementById('hist-filter-fecha-inicio');
+  const filterFin = document.getElementById('hist-filter-fecha-fin');
+  const btnLimpiar = document.getElementById('btn-limpiar-filtros');
+  const btnExportExcel = document.getElementById('btn-export-excel');
+
+  [filterZona, filterResp, filterInicio, filterFin].forEach(elem => {
+    elem.addEventListener('change', renderHistoryTable);
+  });
+
+  btnLimpiar.addEventListener('click', () => {
+    filterZona.value = '';
+    filterResp.value = '';
+    filterInicio.value = '';
+    filterFin.value = '';
+    renderHistoryTable();
+  });
+
+  btnExportExcel.addEventListener('click', exportToExcel);
+
+  const btnCleanHist = document.getElementById('btn-limpiar-muestras');
+  if (btnCleanHist) {
+    btnCleanHist.addEventListener('click', () => cleanSampleEvaluations(true));
+  }
+
+  document.getElementById('modal-detail-close').addEventListener('click', closeModal);
+  document.getElementById('modal-detail-btn-close').addEventListener('click', closeModal);
+}
+
+function renderHistoryTable() {
+  const tbody = document.getElementById('historial-tbody');
+  tbody.innerHTML = '';
+
+  const filterZona = document.getElementById('hist-filter-zona').value;
+  const filterResp = document.getElementById('hist-filter-resp').value;
+  const filterInicio = document.getElementById('hist-filter-fecha-inicio').value;
+  const filterFin = document.getElementById('hist-filter-fecha-fin').value;
+
+  let filtered = [...appState.evaluaciones];
+
+  if (filterZona) filtered = filtered.filter(e => e.zona === filterZona);
+  if (filterResp) filtered = filtered.filter(e => e.responsable === filterResp);
+  if (filterInicio) filtered = filtered.filter(e => e.fecha >= filterInicio);
+  if (filterFin) filtered = filtered.filter(e => e.fecha <= filterFin);
+
+  filtered.sort((a, b) => b.fecha.localeCompare(a.fecha));
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">No se encontraron registros que coincidan con los filtros.</td></tr>`;
+    return;
+  }
+
+  filtered.forEach(ev => {
+    const tr = document.createElement('tr');
+    
+    let siCount = 0;
+    Object.values(ev.respuestas).forEach(r => { if (r.respuesta === 'SI') siCount++; });
+    const totalQ = Object.keys(ev.respuestas).length || 4;
+    
+    let badgeClass = ev.scorePct >= 80 ? 'completed' : 'critical';
+    let colorClass = ev.scorePct >= 80 ? 'progress-green' : ev.scorePct >= 60 ? 'progress-amber' : 'progress-red';
+
+    tr.innerHTML = `
+      <td data-label="Fecha" style="font-weight: 600;">${ev.fecha}</td>
+      <td data-label="Zona" style="font-weight: 600; color: var(--secondary);">${ev.zona}</td>
+      <td data-label="Responsable">${ev.responsable}</td>
+      <td data-label="SÍ / NO"><span style="color: var(--success); font-weight: 700;">${siCount} SÍ</span> / <span style="color: var(--danger); font-weight: 700;">${totalQ - siCount} NO</span></td>
+      <td data-label="Cumplimiento">
+        <div class="progress-bar-bg"><div class="progress-bar-fill ${colorClass}" style="width: ${ev.scorePct}%;"></div></div>
+        <strong style="font-size: 0.85rem;">${ev.scorePct}%</strong>
+      </td>
+      <td data-label="Estado"><span class="status-badge ${badgeClass}">${ev.scorePct >= 80 ? 'Cumple' : 'Observación'}</span></td>
+      <td data-label="Evaluador" style="font-size: 0.85rem; color: var(--text-muted);">${ev.evaluador || '-'}</td>
+      <td data-label="">
+        <button class="btn btn-outline" style="padding: 0.35rem 0.6rem; font-size: 0.8rem;" onclick="viewEvalDetail('${ev.id}')">
+          <i class="fa-solid fa-eye"></i> Detalle
+        </button>
+        <button class="btn-danger-icon" title="Eliminar" onclick="deleteEval('${ev.id}')">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+window.viewEvalDetail = function(evalId) {
+  const ev = appState.evaluaciones.find(e => e.id === evalId);
+  if (!ev) return;
+
+  document.getElementById('modal-detail-title').textContent = `Evaluación: ${ev.zona} (${ev.fecha})`;
+  const body = document.getElementById('modal-detail-body');
+  const questionsList = getQuestionsForZone(ev.zona);
+
+  let questionsHTML = '';
+  questionsList.forEach((q, i) => {
+    const rData = ev.respuestas[q.id] || { respuesta: 'SI', observacion: '' };
+    const badge = rData.respuesta === 'SI' 
+      ? `<span style="background: var(--success-bg); color: #047857; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 4px;">SÍ</span>`
+      : `<span style="background: var(--danger-bg); color: #b91c1c; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 4px;">NO</span>`;
+
+    questionsHTML += `
+      <div style="padding: 0.75rem 0; border-bottom: 1px solid var(--card-border);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+          <div style="font-size: 0.9rem; font-weight: 600;">${i+1}. ${q.pregunta}</div>
+          <div>${badge}</div>
+        </div>
+        <div style="font-size: 0.775rem; color: var(--text-muted); margin-top: 0.1rem;">${q.pilar}</div>
+        ${rData.observacion ? `<div style="font-size: 0.8rem; color: var(--danger); margin-top: 0.3rem;"><i class="fa-solid fa-circle-info"></i> ${rData.observacion}</div>` : ''}
+      </div>
+    `;
+  });
+
+  body.innerHTML = `
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+      <div><strong>Responsable:</strong> ${ev.responsable}</div>
+      <div><strong>Evaluador:</strong> ${ev.evaluador || 'N/A'}</div>
+      <div><strong>Fecha:</strong> ${ev.fecha}</div>
+      <div><strong>Cumplimiento:</strong> <span style="font-size: 1.1rem; font-weight: 800; color: ${ev.scorePct >= 80 ? 'var(--success)' : 'var(--danger)'};">${ev.scorePct}%</span></div>
+    </div>
+    <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--secondary);">Preguntas Específicas de la Zona:</h4>
+    <div>${questionsHTML}</div>
+    ${ev.observacionesGenerales ? `
+      <div style="margin-top: 1rem; padding: 0.8rem; background: #fffbe6; border-left: 4px solid #f59e0b; border-radius: 4px; font-size: 0.85rem;">
+        <strong>Observaciones Generales:</strong> ${ev.observacionesGenerales}
+      </div>
+    ` : ''}
+  `;
+
+  document.getElementById('modal-detail').classList.add('active');
+};
+
+function closeModal() {
+  document.getElementById('modal-detail').classList.remove('active');
+}
+
+window.deleteEval = function deleteEval(id) {
+  if (confirm('¿Está seguro de eliminar esta evaluación? Esta acción no se puede deshacer.')) {
+    appState.evaluaciones = appState.evaluaciones.filter(e => e.id !== id);
+    removePendingSyncId(id);
+    
+    // Eliminar de Firebase
+    if (typeof isFirebaseConnected !== 'undefined' && isFirebaseConnected && db) {
+      db.collection('evaluaciones').doc(id).delete().catch(console.error);
+    }
+    
+    saveToStorage();
+    renderHistoryTable();
+    renderDashboard();
+    showToast('Evaluación eliminada correctamente', 'info');
+  }
+};
+
+function exportToExcel() {
+  if (appState.evaluaciones.length === 0) {
+    alert('No hay datos registrados para exportar.');
+    return;
+  }
+
+  const rows = appState.evaluaciones.map(ev => {
+    const qList = getQuestionsForZone(ev.zona);
+    const rowObj = {
+      "Fecha": ev.fecha,
+      "Zona Almacén": ev.zona,
+      "Responsable": ev.responsable,
+      "Evaluador": ev.evaluador || "Daniela",
+      "% Cumplimiento 5S": `${ev.scorePct}%`,
+      "Puntaje (0-100)": ev.scorePct
+    };
+
+    qList.forEach((q, idx) => {
+      const respObj = ev.respuestas[q.id] || { respuesta: "SI", observacion: "" };
+      rowObj[`Actividad ${idx + 1}`] = q.pregunta;
+      rowObj[`Respuesta ${idx + 1}`] = respObj.respuesta;
+      if (respObj.observacion) {
+        rowObj[`Observación ${idx + 1}`] = respObj.observacion;
+      }
+    });
+
+    rowObj["Observaciones Generales"] = ev.observacionesGenerales || "";
+    return rowObj;
+  });
+
+  const wsHistorial = XLSX.utils.json_to_sheet(rows);
+
+  const summaryMap = {};
+  appState.zonas.forEach(z => {
+    summaryMap[z] = { totalEvals: 0, sumScore: 0, lastResp: "N/A" };
+  });
+
+  appState.evaluaciones.forEach(ev => {
+    if (summaryMap[ev.zona]) {
+      summaryMap[ev.zona].totalEvals++;
+      summaryMap[ev.zona].sumScore += ev.scorePct;
+      summaryMap[ev.zona].lastResp = ev.responsable;
+    }
+  });
+
+  const summaryRows = Object.keys(summaryMap).map(zona => {
+    const item = summaryMap[zona];
+    const avgScore = item.totalEvals > 0 ? Math.round(item.sumScore / item.totalEvals) : 0;
+    return {
+      "Zona del Almacén": zona,
+      "Total Evaluaciones Realizadas": item.totalEvals,
+      "% Promedio Cumplimiento 5S": `${avgScore}%`,
+      "Estado General": avgScore >= 80 ? "CONFORME (Excelente)" : item.totalEvals === 0 ? "SIN EVALUAR" : "REQUIERE ATENCIÓN",
+      "Último Responsable Registrado": item.lastResp
+    };
+  });
+
+  const wsResumen = XLSX.utils.json_to_sheet(summaryRows);
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, wsHistorial, "Historial Evaluaciones 5S");
+  XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen por Zona");
+
+  const todayStr = getLocalDateString();
+  XLSX.writeFile(wb, `Evaluacion_5S_Cronograma_Almacen_${todayStr}.xlsx`);
+  
+  showToast('¡Archivo Excel generado y descargado exitosamente!', 'success');
+}
+
+// MÓDULO DE ACCESO MÓVIL Y CÓDIGO QR PÚBLICO
+function initMobileQRModule() {
+  const btnMobile = document.getElementById('btn-mobile-link');
+  const modal = document.getElementById('modal-qr');
+  const closeBtn = document.getElementById('modal-qr-close');
+  const btnClose = document.getElementById('modal-qr-btn-close');
+  const copyBtn = document.getElementById('btn-copy-url');
+
+  btnMobile.addEventListener('click', () => {
+    // Si la app está abierta desde la web (Firebase), usar esa URL.
+    // Si no, sugerir que se despliegue para usarla globalmente.
+    let targetUrl = window.location.origin && window.location.origin !== 'null'
+      ? window.location.origin + window.location.pathname
+      : window.location.href;
+    
+    if (targetUrl.startsWith('file://') || targetUrl.includes('localhost') || targetUrl.includes('127.0.0.1')) {
+      targetUrl = "https://sistema-de-evaluacion-5s.web.app"; // URL web por defecto cuando se abre localmente
+    }
+
+    document.getElementById('mobile-url-display').textContent = targetUrl;
+    
+    const qrContainer = document.getElementById('qrcode-container');
+    qrContainer.innerHTML = '';
+    
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrContainer, {
+        text: targetUrl,
+        width: 200,
+        height: 200,
+        colorDark : "#0f172a",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+      });
+    }
+    
+    modal.classList.add('active');
+  });
+
+  closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+  btnClose.addEventListener('click', () => modal.classList.remove('active'));
+
+  copyBtn.addEventListener('click', () => {
+    const targetUrl = document.getElementById('mobile-url-display').textContent;
+    navigator.clipboard.writeText(targetUrl).then(() => {
+      showToast('¡Enlace copiado al portapapeles!', 'success');
+    }).catch(() => {
+      showToast('Enlace: ' + targetUrl, 'info');
+    });
+  });
+}
+
+function initConfigurationModule() {
+  document.getElementById('btn-add-zone').addEventListener('click', addZone);
+  document.getElementById('btn-add-resp').addEventListener('click', addResp);
+  document.getElementById('btn-reset-data').addEventListener('click', resetAllData);
+
+  const btnCleanConfig = document.getElementById('btn-clean-samples-config');
+  if (btnCleanConfig) {
+    btnCleanConfig.addEventListener('click', () => cleanSampleEvaluations(true));
+  }
+
+  const btnClearAllConfig = document.getElementById('btn-clear-all-evals');
+  if (btnClearAllConfig) {
+    btnClearAllConfig.addEventListener('click', clearAllEvaluations);
+  }
+}
+
+// Limpieza de evaluaciones de prueba ficticias en Firestore y localStorage
+window.cleanSampleEvaluations = async function(showFeedback = true) {
+  let deletedFromCloud = 0;
+  if (typeof isFirebaseConnected !== 'undefined' && isFirebaseConnected && db) {
+    try {
+      const snap = await db.collection('evaluaciones').get();
+      const batch = db.batch();
+      snap.forEach(doc => {
+        if (isSampleEvaluation(doc.data())) {
+          batch.delete(doc.ref);
+          deletedFromCloud++;
+        }
+      });
+      if (deletedFromCloud > 0) {
+        await batch.commit();
+      }
+    } catch (err) {
+      console.warn("Error al limpiar en Firestore:", err);
+    }
+  }
+
+  const prevLen = appState.evaluaciones.length;
+  appState.evaluaciones = appState.evaluaciones.filter(e => !isSampleEvaluation(e));
+  const deletedLocally = prevLen - appState.evaluaciones.length;
+  localStorage.setItem('5s_evaluaciones', JSON.stringify(appState.evaluaciones));
+
+  renderDashboard();
+  renderHistoryTable();
+
+  if (showFeedback) {
+    const total = Math.max(deletedFromCloud, deletedLocally);
+    showToast(total > 0 ? `Se eliminaron ${total} evaluaciones de prueba.` : 'No hay evaluaciones de prueba pendientes.', 'success');
+  }
+};
+
+// Vaciado completo del historial de evaluaciones
+window.clearAllEvaluations = async function() {
+  if (confirm('¿Está seguro de que desea borrar TODAS las evaluaciones y dejar el historial en 0? Esta acción no se puede deshacer.')) {
+    if (typeof isFirebaseConnected !== 'undefined' && isFirebaseConnected && db) {
+      try {
+        const snap = await db.collection('evaluaciones').get();
+        const batch = db.batch();
+        snap.forEach(doc => batch.delete(doc.ref));
+        await batch.commit();
+      } catch (err) {
+        console.warn("Error al vaciar evaluaciones en Firestore:", err);
+      }
+    }
+
+    appState.evaluaciones = [];
+    localStorage.setItem('5s_evaluaciones', JSON.stringify([]));
+    localStorage.setItem('5s_pending_sync', JSON.stringify([]));
+
+    renderDashboard();
+    renderHistoryTable();
+    showToast('Historial de evaluaciones vaciado completamente.', 'info');
+  }
+};
+
+function renderConfigLists() {
+  const zonesList = document.getElementById('config-zones-list');
+  const respList = document.getElementById('config-resp-list');
+
+  document.getElementById('config-zones-count').textContent = appState.zonas.length;
+  document.getElementById('config-resp-count').textContent = appState.responsables.length;
+
+  zonesList.innerHTML = appState.zonas.map((z, index) => `
+    <li style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.6rem 0.8rem; border-radius: 6px; border: 1px solid var(--card-border);">
+      <span style="font-weight: 500; font-size: 0.9rem;"><i class="fa-solid fa-location-dot" style="color: var(--primary);"></i> ${z}</span>
+      <button class="btn-danger-icon" onclick="deleteZone(${index})"><i class="fa-solid fa-trash-can"></i></button>
+    </li>
+  `).join('');
+
+  respList.innerHTML = appState.responsables.map((r, index) => `
+    <li style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.6rem 0.8rem; border-radius: 6px; border: 1px solid var(--card-border);">
+      <span style="font-weight: 500; font-size: 0.9rem;"><i class="fa-solid fa-user" style="color: var(--accent);"></i> ${r}</span>
+      <button class="btn-danger-icon" onclick="deleteResp(${index})"><i class="fa-solid fa-trash-can"></i></button>
+    </li>
+  `).join('');
+}
+
+function addZone() {
+  const input = document.getElementById('new-zone-input');
+  const val = input.value.trim();
+  if (val && !appState.zonas.includes(val)) {
+    appState.zonas.push(val);
+    saveToStorage();
+    populateSelectOptions();
+    renderConfigLists();
+    input.value = '';
+    showToast(`Zona "${val}" agregada`, 'success');
+  }
+}
+
+function addResp() {
+  const input = document.getElementById('new-resp-input');
+  const val = input.value.trim();
+  if (val && !appState.responsables.includes(val)) {
+    appState.responsables.push(val);
+    saveToStorage();
+    populateSelectOptions();
+    renderConfigLists();
+    input.value = '';
+    showToast(`Responsable "${val}" agregado`, 'success');
+  }
+}
+
+window.deleteZone = function(index) {
+  if (confirm(`¿Eliminar la zona "${appState.zonas[index]}"?`)) {
+    appState.zonas.splice(index, 1);
+    saveToStorage();
+    populateSelectOptions();
+    renderConfigLists();
+  }
+};
+
+window.deleteResp = function(index) {
+  if (confirm(`¿Eliminar al responsable "${appState.responsables[index]}"?`)) {
+    appState.responsables.splice(index, 1);
+    saveToStorage();
+    populateSelectOptions();
+    renderConfigLists();
+  }
+};
+
+function resetAllData() {
+  if (confirm('¿Restablecer todas las zonas y responsables al catálogo oficial y vaciar las evaluaciones?')) {
+    localStorage.clear();
+    appState.evaluaciones = [];
+    localStorage.setItem('5s_evaluaciones', JSON.stringify([]));
+    localStorage.setItem('5s_pending_sync', JSON.stringify([]));
+    initStorage();
+    populateSelectOptions();
+    renderDashboard();
+    renderConfigLists();
+    showToast('Zonas y responsables restablecidos, evaluaciones en cero.', 'info');
+  }
+}
+
+// HAMBURGER MENU MODULE
+function initHamburgerMenu() {
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const mainNav = document.getElementById('main-nav');
+  const overlay = document.getElementById('nav-overlay');
+
+  if (!hamburgerBtn || !mainNav) return;
+
+  function toggleMenu() {
+    const isOpen = mainNav.classList.toggle('open');
+    hamburgerBtn.classList.toggle('active', isOpen);
+    overlay.classList.toggle('active', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  function closeMenu() {
+    mainNav.classList.remove('open');
+    hamburgerBtn.classList.remove('active');
+    overlay.classList.remove('active');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  hamburgerBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMenu();
+  });
+
+  overlay.addEventListener('click', closeMenu);
+
+  // Close menu when a nav button is clicked
+  mainNav.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (window.innerWidth <= 768) {
+        closeMenu();
+      }
+    });
+  });
+
+  // Close menu on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+      closeMenu();
+    }
+  });
+
+  // Close menu on resize to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+      closeMenu();
+    }
+  });
+}
+
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-info'}"></i> <span>${message}</span>`;
+  
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+  </script>
+</body>
+</html>
